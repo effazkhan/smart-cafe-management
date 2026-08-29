@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bill #{{ order.id }} | JAMAL Cafeteria</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='cafeteria.css') }}" />
+</head>
+<body>
+  <main class="app-shell narrow-shell">
+    <header class="simple-header">
+      <a class="dashboard-link" href="{{ url_for('index') }}">← New order</a>
+      <p class="eyebrow">JAMAL CAFETERIA / BILL</p>
+    </header>
+    <section class="bill-card">
+      <div class="bill-heading">
+        <div><p class="eyebrow">Payment confirmed</p><h1>Order bill</h1></div>
+        <strong class="bill-number">#{{ order.id }}</strong>
+      </div>
+      <p class="bill-time">{{ order.ordered_at }}</p>
+      <div class="bill-items">
+        {% for item in items %}
+          <div class="bill-row"><span>{{ item.item|title }} × {{ item.quantity }}</span><strong>Rs {{ '%.2f'|format(item.amount) }}</strong></div>
+        {% endfor %}
+      </div>
+      <div class="bill-total"><span>Total paid</span><strong>Rs {{ '%.2f'|format(order.total) }}</strong></div>
+      <div class="server-note"><strong>Show this bill number to the server: #{{ order.id }}</strong><span>Your order will be prepared after verification.</span></div>
+      <button class="confirm-button print-button" type="button" onclick="window.print()">Print bill</button>
+    </section>
+  </main>
+</body>
+</html>

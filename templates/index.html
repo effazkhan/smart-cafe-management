@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flask Web App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: white;
+      padding: 20px 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+    input[type="number"] {
+      padding: 10px;
+      border: 2px solid #ccc;
+      border-radius: 5px;
+      width: 200px;
+      margin-bottom: 15px;
+      font-size: 16px;
+    }
+    input[type="submit"] {
+      padding: 10px 20px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    input[type="submit"]:hover {
+      background: #45a049;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Square Calculator</h2>
+    <form action="/calc" method="POST">
+      <input type="number" name="user_number" placeholder="Enter a number" required>
+      <br>
+      <input type="submit" value="Calculate">
+    </form>
+
+    {% if result is defined %}
+      <div class="result">
+        The square of {{ number }} is: {{ result }}
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>

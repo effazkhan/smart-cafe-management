@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff Menu Maintenance | JAMAL Cafeteria</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='cafeteria.css') }}" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">JAMAL CAFETERIA / STAFF ONLY</p>
+        <h1>Maintain the<br /><span>menu.</span></h1>
+      </div>
+      <div class="header-actions">
+        <a class="dashboard-link" href="{{ url_for('dashboard') }}">Income dashboard ↗</a>
+        <a class="dashboard-link" href="{{ url_for('staff_logout') }}">Staff logout</a>
+        <a class="dashboard-link" href="{{ url_for('index') }}">Customer page ↗</a>
+      </div>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="messages" aria-live="polite">
+          {% for category, message in messages %}
+            <div class="message {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <section class="maintenance-grid">
+      <form class="order-panel add-menu-panel" method="post">
+        <div class="panel-heading"><div><p class="eyebrow">01 / Payment setup</p><h2>UPI payment details</h2></div></div>
+        <input type="hidden" name="action" value="update_upi" />
+        <label class="field-label">UPI ID<input name="upi_id" type="text" value="{{ upi_id }}" placeholder="cafeteria@upi" required /></label>
+        <button class="primary-button" type="submit">Save UPI ID <span>↗</span></button>
+      </form>
+      <form class="order-panel add-menu-panel" method="post">
+        <div class="panel-heading"><div><p class="eyebrow">02 / Add item</p><h2>New food or snack</h2></div></div>
+        <input type="hidden" name="action" value="add" />
+        <label class="field-label">Food name<input name="name" type="text" placeholder="Example: Idly" required /></label>
+        <label class="field-label">Price in rupees<input name="price" type="number" min="0" step="0.01" placeholder="25" required /></label>
+        <label class="field-label">Image path<input name="image" type="text" placeholder="/static/idly.png" /></label>
+        <button class="primary-button" type="submit">Add to menu <span>+</span></button>
+      </form>
+
+      <section class="orders-panel menu-management">
+        <div class="panel-heading"><div><p class="eyebrow">03 / Current menu</p><h2>Edit food and prices</h2></div></div>
+        <div class="managed-items">
+          {% for item in menu_rows %}
+            <form class="managed-item" method="post">
+              <input type="hidden" name="action" value="update" />
+              <input type="hidden" name="id" value="{{ item.id }}" />
+              <div class="managed-preview">
+                {% if item.image %}<img src="{{ item.image }}" alt="{{ item.name }}" />{% else %}<span>{{ item.name[0]|upper }}</span>{% endif %}
+              </div>
+              <div class="managed-fields">
+                <label class="field-label">Name<input name="name" type="text" value="{{ item.name }}" required /></label>
+                <label class="field-label">Price<input name="price" type="number" min="0" step="0.01" value="{{ item.price }}" required /></label>
+                <label class="field-label">Image path<input name="image" type="text" value="{{ item.image }}" /></label>
+              </div>
+              <div class="managed-actions">
+                <button class="small-button" type="submit">Save</button>
+                <button class="small-button muted-button" name="action" value="toggle" type="submit">{{ 'Hide' if item.active else 'Show' }}</button>
+              </div>
+            </form>
+          {% endfor %}
+        </div>
+      </section>
+    </section>
+    <footer>Changes are saved to the cafeteria database.</footer>
+  </main>
+</body>
+</html>

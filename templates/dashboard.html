@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="JAMAL Cafeteria income dashboard" />
+  <title>JAMAL Cafeteria | Income Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='cafeteria.css') }}" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">JAMAL CAFETERIA / REPORTING</p>
+        <h1>Income<br /><span>dashboard.</span></h1>
+      </div>
+      <div class="header-actions">
+        <a class="dashboard-link" href="{{ url_for('index') }}">New order +</a>
+        <div class="live-status"><span></span> System online</div>
+      </div>
+    </header>
+
+    <section class="stats" aria-label="Income summary">
+      <article class="stat-card accent">
+        <span>Selected day income</span>
+        <strong>Rs {{ '%.2f'|format(daily_income) }}</strong>
+        <small>{{ report_date }}</small>
+      </article>
+      <article class="stat-card">
+        <span>Selected month's income</span>
+        <strong>Rs {{ '%.2f'|format(monthly_income) }}</strong>
+        <small>Paid sales in the selected month</small>
+      </article>
+      <article class="stat-card">
+        <span>Menu items</span>
+        <strong>{{ menu|length }}</strong>
+        <small>Available to order</small>
+      </article>
+    </section>
+
+    <form class="report-filter" method="get">
+      <label class="field-label" for="report-date">View a particular day
+        <input id="report-date" name="date" type="date" value="{{ report_date }}" required />
+      </label>
+      <button class="small-button" type="submit">Show day</button>
+    </form>
+
+    <section class="orders-panel dashboard-orders">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">01 / Activity</p>
+          <h2>Orders for {{ report_date }}</h2>
+        </div>
+      </div>
+      {% if recent_orders %}
+        <div class="order-list">
+          {% for order in recent_orders %}
+            <div class="order-row">
+              <div><strong>#{{ order.id }}</strong><small>{{ order.ordered_at }}</small></div>
+              <b>Rs {{ '%.2f'|format(order.total) }}</b>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="empty-state">No paid orders for this day.</div>
+      {% endif %}
+    </section>
+
+    <footer>JAMAL Cafeteria <span>·</span> Income reporting</footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff Registration | JAMAL Cafeteria</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='cafeteria.css') }}" />
+</head>
+<body>
+  <main class="app-shell narrow-shell login-shell">
+    <header class="simple-header">
+      <a class="dashboard-link" href="{{ url_for('staff_login') }}">← Staff login</a>
+      <p class="eyebrow">JAMAL CAFETERIA / STAFF</p>
+    </header>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}<div class="message {{ category }}">{{ message }}</div>{% endfor %}
+    {% endwith %}
+    <form class="login-card" method="post">
+      <p class="eyebrow">New account</p>
+      <h1>Staff<br /><span>register.</span></h1>
+      <p class="helper-text">Create an account to maintain the cafeteria menu.</p>
+      <label class="field-label">Phone number<input name="phone" type="tel" inputmode="numeric" autocomplete="username" placeholder="9876543210" pattern="[0-9]{10}" minlength="10" maxlength="10" required autofocus /></label>
+      <label class="field-label">Password<input name="password" type="password" autocomplete="new-password" required /></label>
+      <label class="field-label">Confirm password<input name="confirm_password" type="password" autocomplete="new-password" required /></label>
+      <button class="primary-button" type="submit">Create staff account <span>↗</span></button>
+    </form>
+  </main>
+</body>
+</html>

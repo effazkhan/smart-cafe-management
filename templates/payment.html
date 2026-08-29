@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pay for order #{{ order.id }} | JAMAL Cafeteria</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='cafeteria.css') }}" />
+</head>
+<body>
+  <main class="app-shell narrow-shell">
+    <header class="simple-header">
+      <a class="dashboard-link" href="{{ url_for('index') }}">← New order</a>
+      <p class="eyebrow">JAMAL CAFETERIA / PAYMENT</p>
+    </header>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="messages" aria-live="polite">
+          {% for category, message in messages %}
+            <div class="message {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    <section class="qr-only-panel">
+      <p class="eyebrow">Order #{{ order.id }}</p>
+      <h1>Scan and<br /><span>pay.</span></h1>
+      <div class="amount-box"><span>Total to pay</span><strong>Rs {{ '%.2f'|format(order.total) }}</strong></div>
+      <div class="qr-panel">
+        <img class="qr-code" src="https://api.qrserver.com/v1/create-qr-code/?size=260x260&data={{ upi_link|urlencode }}" alt="UPI payment QR code" />
+        <strong>Scan to pay</strong>
+        <p>Use any UPI app to scan this QR code.</p>
+        <div class="qr-upi-id">{{ upi_id }}</div>
+        <a class="confirm-button app-pay-button" href="{{ upi_link }}">Pay by UPI app ↗</a>
+      </div>
+      <form method="post">
+        <button class="primary-button" type="submit">I have completed payment <span>↗</span></button>
+      </form>
+      <p class="payment-note">Complete payment first. Then press the button to generate your bill.</p>
+    </section>
+  </main>
+</body>
+</html>

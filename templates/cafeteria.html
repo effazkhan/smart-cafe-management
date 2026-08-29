@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="JAMAL Cafeteria order desk" />
+  <title>JAMAL Cafeteria | Order Desk</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='cafeteria.css') }}" />
+</head>
+<body>
+  <main class="app-shell">
+    <nav class="customer-nav" aria-label="Customer account">
+      <a class="customer-nav-active" href="{{ url_for('index') }}">New order</a>
+      <a href="{{ url_for('customer_orders') }}">Your orders</a>
+    </nav>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">JAMAL CAFETERIA / ORDER DESK</p>
+        <h1>Good food.<br /><span>Good mood.</span></h1>
+      </div>
+      <div class="header-actions">
+        <div class="live-status"><span></span> System online</div>
+      </div>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="messages" aria-live="polite">
+          {% for category, message in messages %}
+            <div class="message {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <section class="workspace order-only">
+      <form class="order-panel" method="post">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">01 / New order</p>
+            <h2>Build a customer order</h2>
+          </div>
+          <span class="order-mark">+</span>
+        </div>
+        <div class="menu-list">
+          {% for item, price in menu.items() %}
+            <label class="menu-item">
+              <img class="food-image" src="{{ food_images[item] }}" alt="{{ item|title }}" />
+              <span class="item-details">
+                <strong>{{ item|title }}</strong>
+                <small>Fresh cafeteria serving</small>
+              </span>
+              <span class="price">Rs {{ '%.2f'|format(price) }}</span>
+              <span class="quantity-controls">
+                <button class="quantity-button" type="button" data-action="decrease" aria-label="Decrease {{ item }} quantity">−</button>
+                <input type="number" name="{{ item }}" min="0" value="0" aria-label="Quantity of {{ item }}" />
+                <button class="quantity-button" type="button" data-action="increase" aria-label="Increase {{ item }} quantity">+</button>
+              </span>
+            </label>
+          {% endfor %}
+        </div>
+        <button class="primary-button" type="submit">Place order <span>↗</span></button>
+      </form>
+
+    </section>
+
+    <footer>JAMAL Cafeteria <span>·</span> New order desk · <a class="staff-access" href="{{ url_for('staff_login') }}">Staff access</a></footer>
+  </main>
+  <script>
+    document.querySelectorAll(".quantity-controls").forEach((controls) => {
+      const input = controls.querySelector("input");
+      controls.querySelectorAll(".quantity-button").forEach((button) => {
+        button.addEventListener("click", () => {
+          const current = Number.parseInt(input.value, 10) || 0;
+          input.value = button.dataset.action === "increase"
+            ? current + 1
+            : Math.max(0, current - 1);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

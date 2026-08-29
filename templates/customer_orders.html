@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Orders | JAMAL Cafeteria</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='cafeteria.css') }}" />
+</head>
+<body>
+  <main class="app-shell narrow-shell">
+    <nav class="customer-nav" aria-label="Customer account">
+      <a href="{{ url_for('index') }}">New order</a>
+      <a class="customer-nav-active" href="{{ url_for('customer_orders') }}">Your orders</a>
+    </nav>
+    <header class="simple-header"><p class="eyebrow">JAMAL CAFETERIA / CUSTOMER</p><a class="dashboard-link" href="{{ url_for('index') }}">Order more +</a></header>
+    <section class="orders-panel history-panel">
+      <p class="eyebrow">01 / Purchase history</p>
+      <h1>Your<br /><span>orders.</span></h1>
+      {% if orders %}
+        <div class="customer-order-list">
+          {% for order in orders %}
+            <a class="customer-order" href="{{ url_for('bill' if order.payment_status == 'paid' else 'payment', order_id=order.id) }}">
+              <div><strong>Order #{{ order.id }}</strong><small>{{ order.ordered_at }}</small></div>
+              <div>
+                <b>Rs {{ '%.2f'|format(order.total) }}</b>
+                <small class="payment-status status-{{ order.payment_status }}">Payment: {{ order.payment_status|title }}</small>
+              </div>
+            </a>
+          {% endfor %}
+        </div>
+      {% else %}<div class="empty-state">No orders yet.<br />Your purchases will appear here.</div>{% endif %}
+    </section>
+  </main>
+</body>
+</html>
